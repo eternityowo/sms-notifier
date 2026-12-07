@@ -1,0 +1,27 @@
+@baseUrl = http://localhost:5009
+
+### Customers (demo data)
+GET {{baseUrl}}/api/customers
+
+### Templates
+GET {{baseUrl}}/api/templates
+
+### Send SMS: credit number + template (Reminder | DunningNotice | Termination)
+POST {{baseUrl}}/api/notifications/sms
+Content-Type: application/json
+
+{
+  "creditNumber": "CR-100001",
+  "template": "Reminder"
+}
+
+### History for a customer, including provider response
+GET {{baseUrl}}/api/customers/CR-100001/messages
+
+### Change a template
+PUT {{baseUrl}}/api/templates/Reminder
+Content-Type: application/json
+
+{
+  "body": "{CreditNumber}\nDear {Name},\nfriendly reminder: {Amount} is due on {DueDate}.\nKind regards,\nCompanyName"
+}

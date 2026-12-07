@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmsNotifier.Api/SmsNotifier.Api.csproj" />
+  </Folder>
+</Solution>
